@@ -1,0 +1,1843 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laboratorium Maya: Trigonometri Kuadran</title>
+    <style>
+        /* ================= PURE OFFLINE VANILLA CSS (GLASSMORPHISM & CYBERPUNK THEME) ================= */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            /* Latar belakang utama menggunakan assets/background.png dari folder lokal */
+            background: linear-gradient(rgba(15, 23, 42, 0.45), rgba(15, 23, 42, 0.55)), url('assets/background.png') no-repeat center center fixed;
+            background-size: cover;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            color: #f1f5f9;
+            user-select: none;
+        }
+
+        /* Container utama ultra transparan (Glassmorphic) */
+        .app-container {
+            width: 95vw;
+            height: 90vh;
+            max-width: 1100px;
+            max-height: 540px; 
+            box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.95), inset 0 1px 2px rgba(255, 255, 255, 0.15);
+            background: rgba(15, 23, 42, 0.25);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            border-radius: 1.25rem;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Tata Letak Umum */
+        .flex { display: flex; }
+        .flex-col { flex-direction: column; }
+        .flex-row { flex-direction: row; }
+        .items-center { align-items: center; }
+        .justify-center { justify-content: center; }
+        .justify-between { justify-content: space-between; }
+        .flex-shrink-0 { flex-shrink: 0; }
+        .flex-1 { flex: 1 1 0%; }
+        .hidden { display: none !important; }
+        .absolute { position: absolute; }
+        .inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
+        .relative { position: relative; }
+        
+        .grid { display: grid; }
+        .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        .grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+        .grid-cols-9 { grid-template-columns: repeat(9, minmax(0, 1fr)); }
+        .grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+        .col-span-4 { grid-column: span 4 / span 4; }
+        .col-span-6 { grid-column: span 6 / span 6; }
+        .col-span-8 { grid-column: span 8 / span 8; }
+        .gap-1 { gap: 0.25rem; }
+        .gap-1.5 { gap: 0.375rem; }
+        .gap-2 { gap: 0.5rem; }
+        .gap-3 { gap: 0.75rem; }
+
+        /* Jarak (Spacing) */
+        .p-2 { padding: 0.5rem; }
+        .p-3 { padding: 0.75rem; }
+        .p-4 { padding: 1rem; }
+        .p-6 { padding: 1.5rem; }
+        .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+        .px-4 { padding-left: 1rem; padding-right: 1rem; }
+        .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+        .px-10 { padding-left: 2.5rem; padding-right: 2.5rem; }
+        .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+        .py-1.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+        .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+        .py-2.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+        .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+        .mb-2 { margin-bottom: 0.5rem; }
+        .mb-2.5 { margin-bottom: 0.625rem; }
+        .mb-3 { margin-bottom: 0.75rem; }
+        .mb-4 { margin-bottom: 1rem; }
+        .mb-5 { margin-bottom: 1.25rem; }
+        .mb-6 { margin-bottom: 1.5rem; }
+        .mb-8 { margin-bottom: 2rem; }
+        .mt-1 { margin-top: 0.25rem; }
+        .mt-2 { margin-top: 0.5rem; }
+        .mr-1 { margin-right: 0.25rem; }
+        .w-full { width: 100%; }
+        .h-full { height: 100%; }
+        .max-w-md { max-width: 28rem; }
+        .max-w-xl { max-width: 36rem; }
+        .max-w-sm { max-width: 24rem; }
+        .min-h-\[110px\] { min-height: 110px; }
+        .min-h-\[35px\] { min-height: 35px; }
+        .min-h-\[40px\] { min-height: 40px; }
+
+        /* Tipografi & Ukuran Font Proporsional (Teks utama 12px) */
+        .text-xs { font-size: 11px; }
+        .text-\[9px\] { font-size: 9px; }
+        .text-\[10px\] { font-size: 10px; }
+        .text-\[11px\] { font-size: 11px; }
+        .text-\[12px\] { font-size: 12px; } /* Standar pembacaan konten */
+        .text-sm { font-size: 13px; }
+        .text-base { font-size: 15px; }
+        .text-lg { font-size: 18px; }
+        .text-2xl { font-size: 24px; }
+        .text-3xl { font-size: 1.875rem; }
+        .text-4xl { font-size: 2.25rem; }
+        .text-5xl { font-size: 3rem; }
+        
+        .font-semibold { font-weight: 500; }
+        .font-bold { font-weight: 700; }
+        .font-extrabold { font-weight: 800; }
+        .font-black { font-weight: 900; }
+        .uppercase { text-transform: uppercase; }
+        .tracking-tight { letter-spacing: -0.025em; }
+        .tracking-wide { letter-spacing: 0.025em; }
+        .tracking-wider { letter-spacing: 0.05em; }
+        .tracking-widest { letter-spacing: 0.1em; }
+        .text-center { text-align: center; }
+        .text-left { text-align: left; }
+        .leading-relaxed { line-height: 1.625; }
+        .leading-snug { line-height: 1.375; }
+
+        /* Kontras Teks Bayangan Premium */
+        .readable-text-shadow {
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.95), 0 4px 10px rgba(0, 0, 0, 0.85);
+        }
+        .title-text-shadow {
+            text-shadow: 0 4px 8px rgba(0, 0, 0, 0.95), 0 8px 24px rgba(0, 0, 0, 0.9);
+        }
+
+        /* Palet Warna Aksen Neon Transparan */
+        .bg-transparent { background-color: transparent; }
+        .bg-slate-900\/90 { background-color: rgba(15, 23, 42, 0.9); }
+        .bg-slate-900\/80 { background-color: rgba(15, 23, 42, 0.8); }
+        .bg-slate-900\/60 { background-color: rgba(15, 23, 42, 0.6); }
+        .bg-slate-950\/45 { background-color: rgba(2, 6, 23, 0.45); }
+        .bg-slate-950\/70 { background-color: rgba(2, 6, 23, 0.7); }
+        .bg-slate-950\/80 { background-color: rgba(2, 6, 23, 0.8); }
+        .bg-slate-950\/60 { background-color: rgba(2, 6, 23, 0.6); }
+        .bg-slate-905\/30 { background-color: rgba(10, 18, 36, 0.3); }
+        .bg-slate-950 { background-color: #020617; }
+        .bg-slate-900 { background-color: #0f172a; }
+        .bg-blue-600 { background-color: #2563eb; }
+        .bg-blue-500\/10 { background-color: rgba(59, 130, 246, 0.1); }
+        .bg-blue-500\/20 { background-color: rgba(59, 130, 246, 0.2); }
+        .bg-emerald-500 { background-color: #10b981; }
+        .bg-emerald-500\/10 { background-color: rgba(16, 185, 129, 0.1); }
+        .bg-emerald-950\/30 { background-color: rgba(6, 78, 59, 0.3); }
+        .bg-blue-955\/20 { background-color: rgba(23, 37, 84, 0.2); }
+        .bg-blue-950\/40 { background-color: rgba(23, 37, 84, 0.4); }
+        .bg-orange-955\/20 { background-color: rgba(124, 45, 18, 0.2); }
+        .bg-emerald-955\/45 { background-color: rgba(6, 78, 59, 0.45); }
+        .bg-emerald-950\/50 { background-color: rgba(6, 78, 59, 0.5); }
+        .bg-sky-950\/50 { background-color: rgba(8, 47, 73, 0.5); }
+        .bg-purple-950\/50 { background-color: rgba(88, 28, 135, 0.5); }
+        .bg-orange-950\/50 { background-color: rgba(124, 45, 18, 0.5); }
+        .bg-rose-900\/80 { background-color: rgba(159, 18, 57, 0.8); }
+        .bg-rose-950 { background-color: #4c0519; }
+        .bg-rose-700 { background-color: #be123c; }
+        .bg-rose-955 { background-color: #2e0510; }
+        .bg-purple-900\/80 { background-color: rgba(112, 26, 117, 0.8); }
+        .bg-purple-955 { background-color: #581c87; }
+        .bg-purple-950 { background-color: #3b0764; }
+        .bg-sky-500\/10 { background-color: rgba(14, 165, 233, 0.1); }
+        .bg-teal-600 { background-color: #0d9488; }
+        .bg-indigo-650 { background-color: #4f46e5; }
+        
+        /* Pewarnaan Teks */
+        .text-white { color: #ffffff; }
+        .text-blue-400 { color: #60a5fa; }
+        .text-blue-300 { color: #93c5fd; }
+        .text-emerald-400 { color: #34d399; }
+        .text-emerald-300 { color: #6ee7b7; }
+        .text-teal-400 { color: #2dd4bf; }
+        .text-teal-300 { color: #5eead4; }
+        .text-cyan-400 { color: #22d3ee; }
+        .text-cyan-300 { color: #67e8f9; }
+        .text-purple-400 { color: #c084fc; }
+        .text-purple-300 { color: #d8b4fe; }
+        .text-orange-400 { color: #fb923c; }
+        .text-orange-300 { color: #fdba74; }
+        .text-rose-500 { color: #f43f5e; }
+        .text-rose-450 { color: #fb7185; }
+        .text-rose-400 { color: #f87171; }
+        .text-rose-350 { color: #fda4af; }
+        .text-rose-200 { color: #fecdd3; }
+        .text-slate-100 { color: #f8fafc; }
+        .text-slate-200 { color: #e2e8f0; }
+        .text-slate-300 { color: #cbd5e1; }
+        .text-slate-350 { color: #94a3b8; }
+        .text-slate-355 { color: #e2e8f0; }
+        .text-slate-400 { color: #94a3b8; }
+        .text-slate-455 { color: #64748b; }
+        .text-slate-500 { color: #64748b; }
+
+        /* Batasan Border & Membulatkan Sudut */
+        .border { border-style: solid; border-width: 1px; }
+        .border-2 { border-style: solid; border-width: 2px; }
+        .border-dashed { border-style: dashed; }
+        .border-white\/10 { border-color: rgba(255, 255, 255, 0.12); }
+        .border-white\/20 { border-color: rgba(255, 255, 255, 0.2); }
+        .border-white\/5 { border-color: rgba(255, 255, 255, 0.05); }
+        .border-slate-800\/80 { border-color: rgba(30, 41, 59, 0.8); }
+        .border-slate-800 { border-color: #1e293b; }
+        .border-slate-700\/80 { border-color: rgba(51, 65, 85, 0.8); }
+        .border-blue-500\/30 { border-color: rgba(59, 130, 246, 0.3); }
+        .border-emerald-500\/20 { border-color: rgba(16, 185, 129, 0.2); }
+        .border-sky-500\/50 { border-color: rgba(14, 165, 233, 0.5); }
+        .border-emerald-500\/50 { border-color: rgba(16, 185, 129, 0.5); }
+        .border-purple-500\/50 { border-color: rgba(168, 85, 247, 0.5); }
+        .border-orange-500\/50 { border-color: rgba(249, 115, 22, 0.5); }
+        .border-sky-500\/10 { border-color: rgba(14, 165, 233, 0.1); }
+        .border-emerald-500\/10 { border-color: rgba(16, 185, 129, 0.1); }
+        .border-orange-500\/10 { border-color: rgba(249, 115, 22, 0.1); }
+        
+        .rounded-2xl { border-radius: 1rem; }
+        .rounded-3xl { border-radius: 1.5rem; }
+        .rounded-xl { border-radius: 0.75rem; }
+        .rounded-lg { border-radius: 0.5rem; }
+        .rounded-full { border-radius: 9999px; }
+        .rounded-t-lg { border-top-left-radius: 0.5rem; border-top-right-radius: 0.5rem; }
+
+        /* Interaksi & Tombol */
+        .hover\:bg-slate-800\/40:hover { background-color: rgba(30, 41, 59, 0.4); }
+        .hover\:bg-slate-700:hover { background-color: #334155; }
+        .hover\:bg-blue-500:hover { background-color: #3b82f6; }
+        .hover\:bg-emerald-600:hover { background-color: #059669; }
+        .hover\:bg-rose-600:hover { background-color: #e11d48; }
+        .hover\:text-teal-400:hover { color: #2dd4bf; }
+        .hover\:text-cyan-400:hover { color: #22d3ee; }
+        .hover\:text-emerald-400:hover { color: #34d399; }
+        .hover\:text-blue-400:hover { color: #60a5fa; }
+        .hover\:text-purple-250:hover { color: #e9d5ff; }
+        .hover\:text-rose-450:hover { color: #fb7185; }
+        .hover\:text-white:hover { color: #ffffff; }
+        .transform { transition: transform 0.2s; }
+        .hover\:scale-105:hover { transform: scale(1.05); }
+        .active\:scale-95:active { transform: scale(0.95); }
+
+        /* Custom Scrollbar Premium & Transparan */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+            height: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #3b82f6;
+        }
+
+        /* Animasi */
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: .5; }
+        }
+        .animate-pulse { animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(-10%); animation-timing-function: cubic-bezier(0.8,0,1,1); }
+            50% { transform: none; animation-timing-function: cubic-bezier(0,0,0.2,1); }
+        }
+        .animate-bounce { animation: bounce 1.2s infinite; }
+
+        @keyframes scaleUp {
+            from { transform: scale(0.96); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        .animate-scale-up { animation: scaleUp 0.15s ease-out forwards; }
+
+        /* Elemen Game Khusus (Sembunyi Pustaka Online) */
+        .bg-white\/10 { background-color: rgba(255, 255, 255, 0.1); }
+        .border-white\/10 { border-color: rgba(255, 255, 255, 0.1); }
+        .icon {
+            display: inline-block;
+            font-style: normal;
+            font-weight: normal;
+            line-height: 1;
+            text-align: center;
+            vertical-align: middle;
+        }
+
+        /* Desain slider offline */
+        input[type="range"] {
+            -webkit-appearance: none;
+            width: 100%;
+            background: rgba(30, 41, 59, 0.8);
+            border-radius: 9999px;
+            height: 5px;
+            outline: none;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 13px;
+            height: 13px;
+            border-radius: 50%;
+            background: #3b82f6;
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(59, 130, 246, 0.8);
+            transition: transform 0.1s;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+        }
+
+        /* ================= PECAHAN MATEMATIKA HTML (Request 4, 7) ================= */
+        .fraction {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            vertical-align: middle;
+            line-height: 1.1;
+            margin: 0 4px;
+            font-weight: bold;
+        }
+        .fraction .num {
+            border-bottom: 1.5px solid currentColor;
+            padding-bottom: 1.5px;
+            text-align: center;
+            width: 100%;
+            min-width: 10px;
+        }
+        .fraction .den {
+            padding-top: 1.5px;
+            text-align: center;
+            width: 100%;
+            min-width: 10px;
+        }
+
+        /* ================= PROSEDUR GRID 2 KOLOM (Request 6) ================= */
+        .prosedur-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+            overflow-y: auto;
+            max-height: 340px;
+        }
+        .prosedur-card {
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(16, 185, 129, 0.35); /* Glow emerald border */
+            border-radius: 12px;
+            padding: 12px;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            color: #f1f5f9;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.15);
+        }
+        .prosedur-card .step-num {
+            background: rgba(16, 185, 129, 0.25);
+            border: 1.5px solid #10b981;
+            color: #34d399;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 14px;
+            flex-shrink: 0;
+            box-shadow: 0 0 8px rgba(16, 185, 129, 0.4);
+        }
+        .prosedur-card .prosedur-text {
+            font-size: 12px;
+            line-height: 1.5;
+            font-weight: 500;
+            color: #e2e8f0;
+        }
+
+        /* ================= BUTTONS & TABS DECORATOR (Request 1, 3) ================= */
+        .tab-btn-custom {
+            padding: 10px 14px; /* Slightly taller & larger - Request 3 */
+            font-size: 12px;
+            font-weight: 800;
+            border: none;
+            background: rgba(15, 23, 42, 0.4);
+            border-bottom: 3px solid transparent;
+            cursor: pointer;
+            transition: all 0.25s ease-in-out;
+            border-top-left-radius: 8px;
+            border-top-right-radius: 8px;
+        }
+        /* Tab specific active/inactive neon borders */
+        #tab-btn-tujuan { color: #2dd4bf; }
+        #tab-btn-tujuan:hover, #tab-btn-tujuan.active { background: rgba(45, 212, 191, 0.15); border-bottom-color: #2dd4bf; color: #5eead4; }
+        
+        #tab-btn-materi { color: #0ea5e9; }
+        #tab-btn-materi:hover, #tab-btn-materi.active { background: rgba(14, 165, 233, 0.15); border-bottom-color: #0ea5e9; color: #7dd3fc; }
+        
+        #tab-btn-prosedur { color: #10b981; }
+        #tab-btn-prosedur:hover, #tab-btn-prosedur.active { background: rgba(16, 185, 129, 0.15); border-bottom-color: #10b981; color: #6ee7b7; }
+        
+        #tab-btn-lab { color: #3b82f6; }
+        #tab-btn-lab:hover, #tab-btn-lab.active { background: rgba(59, 130, 246, 0.15); border-bottom-color: #3b82f6; color: #93c5fd; }
+        
+        #tab-btn-game { color: #a855f7; }
+        #tab-btn-game:hover, #tab-btn-game.active { background: rgba(168, 85, 247, 0.15); border-bottom-color: #a855f7; color: #d8b4fe; }
+        
+        #tab-btn-kuis { color: #ec4899; }
+        #tab-btn-kuis:hover, #tab-btn-kuis.active { background: rgba(236, 72, 153, 0.15); border-bottom-color: #ec4899; color: #fbcfe8; }
+
+        /* Taller and larger main identity submit button (Request 1) */
+        .btn-enter-lab {
+            padding: 14px 20px !important;
+            font-size: 13px !important;
+            font-weight: 800 !important;
+            border-radius: 10px !important;
+            box-shadow: 0 6px 15px rgba(16, 185, 129, 0.3) !important;
+        }
+
+        /* Special Angle grid button style (Request 7) */
+        .special-angle-btn {
+            background: rgba(30, 41, 59, 0.8) !important;
+            border: 1px solid rgba(255, 255, 255, 0.22) !important;
+            color: #ffffff !important;
+            padding: 4px 6px !important;
+            font-size: 11px !important;
+            font-weight: 800 !important;
+            border-radius: 6px !important;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .special-angle-btn:hover {
+            background: #3b82f6 !important;
+            border-color: #60a5fa !important;
+            transform: scale(1.08);
+        }
+    </style>
+</head>
+<body class="bg-slate-955">
+
+    <!-- CONTAINER UTAMA 16:9 (Cyber-Blue Dark Lab style) -->
+    <div class="app-container rounded-2xl overflow-hidden flex flex-col border border-white/20 relative h-full">
+        
+        <!-- ================= SCREEN 1: LANDING/WELCOME ================= -->
+        <div id="screen-welcome" class="absolute inset-0 bg-transparent flex flex-col items-center justify-center text-center p-8 z-50 transition-all duration-300">
+            <div class="mb-5 w-20 h-20 bg-blue-500/20 rounded-3xl flex items-center justify-center border border-blue-400/40 shadow-2xl shadow-blue-500/20 animate-bounce">
+                <!-- Unicode Kompas/Busur (📐) -->
+                <span class="icon text-4xl text-blue-300">&#128208;</span>
+            </div>
+            <!-- Judul utama diubah ke warna biru terang (sky-400 ke blue-500) dengan bayangan tebal agar sangat menonjol di atas gambar background -->
+            <h1 class="text-3xl md:text-4xl font-black mb-8 bg-gradient-to-r from-sky-400 via-blue-400 to-sky-300 bg-clip-text text-transparent tracking-tight uppercase title-text-shadow">
+                Lab Maya perbandingan Trigonometri Di Berbagai kuadran
+            </h1>
+            <button onclick="goToIdentity()" class="bg-blue-600 hover:bg-blue-500 text-white font-bold py-3 px-10 rounded-2xl text-sm transition-all transform hover:scale-105 active:scale-95 shadow-2xl shadow-blue-500/40 flex items-center gap-2.5 cursor-pointer border-0">
+                Mulai Eksperimen <span class="icon text-xs">&#10140;</span>
+            </button>
+        </div>
+
+        <!-- ================= SCREEN 2: IDENTITAS SISWA ================= -->
+        <div id="screen-identity" class="absolute inset-0 hidden flex flex-col items-center justify-center p-8 z-45 bg-transparent transition-all duration-300">
+            <div class="w-full max-w-md bg-slate-955/85 backdrop-blur-md p-6 rounded-2xl border border-white/10 shadow-2xl mx-auto my-auto text-center bg-slate-900/80">
+                <div class="text-center mb-4">
+                    <div class="inline-flex p-2.5 bg-emerald-500/10 rounded-xl mb-2 border border-emerald-500/20">
+                        <!-- Unicode Topi Toga (🎓) -->
+                        <span class="icon text-xl text-emerald-400">&#127891;</span>
+                    </div>
+                    <h2 class="text-lg font-bold text-white">Identitas Praktikan</h2>
+                    <p class="text-slate-400 text-xs">Silakan isi nama dan kelas untuk mendaftarkan laporan praktikum.</p>
+                </div>
+                <div class="space-y-3">
+                    <div>
+                        <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1 text-left">Nama Lengkap</label>
+                        <input type="text" id="student-name" placeholder="Masukkan nama Anda..." class="w-full bg-slate-905 border border-white/10 rounded-lg px-3 py-2 text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 transition-all text-xs bg-slate-900/90 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1 text-left">Kelas</label>
+                        <input type="text" id="student-class" placeholder="Contoh: XI MIPA 1" class="w-full bg-slate-905 border border-white/10 rounded-lg px-3 py-2 text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 transition-all text-xs bg-slate-900/90 outline-none">
+                    </div>
+                    <!-- Diperbesar tinggi dan hurufnya sedikit (Request 1) -->
+                    <button onclick="startLab()" class="w-full bg-emerald-500 hover:bg-emerald-600 text-white btn-enter-lab transition-all flex items-center justify-center gap-2 mt-2 cursor-pointer border-0">
+                        Masuk Laboratorium <span class="icon text-xs">&#128261;</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= SCREEN 3: RUANG LAB UTAMA ================= -->
+        <div id="screen-main" class="hidden flex flex-col h-full bg-transparent">
+            
+            <!-- 1. HEADER (Identitas & Praktikum) -->
+            <div class="bg-slate-950/40 backdrop-blur-sm border-b border-white/10 text-white px-5 py-1.5 flex items-center justify-between shadow-md z-10 flex-shrink-0">
+                <div class="flex items-center gap-2">
+                    <!-- Unicode Lab Labu (🧪) -->
+                    <span class="icon text-base text-blue-400 animate-pulse">&#129515;</span>
+                    <h2 class="font-extrabold tracking-wide text-xs uppercase text-slate-200 readable-text-shadow">Praktikum: Trigonometri Kuadran</h2>
+                </div>
+                
+                <!-- Action Buttons: Metadata, Developer Info, Audio, & User Info -->
+                <div class="flex items-center gap-3">
+                    <!-- Info Button -->
+                    <button onclick="showInfoLab()" class="text-slate-355 hover:text-cyan-400 transition-all focus:outline-none cursor-pointer bg-transparent border-0" title="Keterangan Lab Maya">
+                        <!-- Unicode Info (ℹ) -->
+                        <span class="icon text-base">&#8505;</span>
+                    </button>
+                    <!-- Developer Button (Bintang) -->
+                    <button onclick="showDeveloperProfile()" class="text-slate-355 hover:text-yellow-400 transition-all focus:outline-none cursor-pointer bg-transparent border-0" title="Profil Pengembang">
+                        <!-- Unicode Bintang (⭐) -->
+                        <span class="icon text-base">&#11088;</span>
+                    </button>
+                    <!-- Music Toggle -->
+                    <button onclick="toggleMute()" class="text-slate-355 hover:text-white transition-all focus:outline-none cursor-pointer bg-transparent border-0" title="Mute/Unmute Musik Latar">
+                        <!-- Unicode Volume (🔊) -->
+                        <span id="audio-toggle-icon" class="icon text-sm">&#128266;</span>
+                    </button>
+                    <!-- User Badge -->
+                    <div class="bg-blue-950/40 px-3 py-0.5 rounded-full border border-blue-400/20 text-[11px] font-semibold text-slate-200 backdrop-blur-sm">
+                        Siswa: <span id="display-name" class="text-blue-300 font-bold"></span> | Kelas: <span id="display-class" class="text-blue-300 font-bold"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. TAB NAVIGASI UTAMA (Berwarna, Glowing & Taller - Request 3) -->
+            <div class="bg-slate-905/30 border-b border-white/5 px-5 flex items-center justify-between z-10 flex-shrink-0">
+                <div class="flex gap-1.5 pt-1.5" id="nav-tabs">
+                    <button id="tab-btn-tujuan" onclick="switchTab('tujuan')" class="tab-btn-custom">
+                        1. TUJUAN
+                    </button>
+                    <button id="tab-btn-materi" onclick="switchTab('materi')" class="tab-btn-custom">
+                        2. MATERI
+                    </button>
+                    <button id="tab-btn-prosedur" onclick="switchTab('prosedur')" class="tab-btn-custom">
+                        3. PROSEDUR
+                    </button>
+                    <button id="tab-btn-lab" onclick="switchTab('lab')" class="tab-btn-custom">
+                        4. SIMULASI LAB
+                    </button>
+                    <button id="tab-btn-game" onclick="switchTab('game')" class="tab-btn-custom">
+                        <!-- Unicode Joystick (🎮) -->
+                        <span class="icon mr-1">&#127918;</span> 5. GAME
+                    </button>
+                    <button id="tab-btn-kuis" onclick="switchTab('kuis')" class="tab-btn-custom">
+                        6. KUIS & EVALUASI
+                    </button>
+                </div>
+            </div>
+
+            <!-- 3. AREA KONTEN (TAB CONTENT - GLASS STYLED) -->
+            <div class="flex-1 overflow-hidden p-3 relative bg-transparent font-medium">
+                
+                <!-- TAB CONTENT: TUJUAN -->
+                <div id="tab-content-tujuan" class="hidden h-full overflow-y-auto custom-scrollbar pr-1 space-y-2.5">
+                    <div class="bg-slate-950/45 backdrop-blur-sm p-4 rounded-xl border border-white/10 shadow-lg">
+                        <h3 class="text-sm font-bold text-teal-350 text-teal-300 mb-2.5 flex items-center gap-1.5 uppercase tracking-wider">
+                            <!-- Unicode Target Sasaran (🎯) -->
+                            <span class="icon text-teal-300">&#127919;</span> Sasaran Praktikum Maya
+                        </h3>
+                        <p class="text-[12px] text-slate-105 leading-relaxed mb-4 font-bold tracking-wide">
+                            Sebelum memulai aktivitas praktikum virtual, bacalah tujuan pembelajaran di bawah ini. Setelah menyelesaikan seluruh eksperimen dan latihan di laboratorium maya ini, diharapkan praktikan dapat mencapai kompetensi berikut secara mandiri dan komprehensif:
+                        </p>
+                        <ul class="list-disc pl-5 text-slate-200 space-y-3 text-[12px] font-medium leading-relaxed">
+                            <li><span class="text-teal-300 font-bold">Mengidentifikasi Posisi Sudut:</span> Praktikan mampu memetakan letak derajat sudut pada Kuadran I, II, III, dan IV secara cepat, intuitif, dan tepat.</li>
+                            <li><span class="text-teal-300 font-bold">Menganalisis Tanda Perbandingan:</span> Praktikan terampil mengidentifikasi sifat tanda perbandingan positif (+) atau negatif (-) pada fungsi sinus, kosinus, dan tangen di masing-masing kuadran kartesius.</li>
+                            <li><span class="text-teal-300 font-bold">Konektivitas Aljabar-Geometri:</span> Praktikan dapat menghubungkan relasi koordinat absis (x) dan ordinat (y) pada lingkaran satuan dengan nilai fungsi trigonometri secara visual.</li>
+                            <li><span class="text-teal-300 font-bold">Pemecahan Masalah Mandiri:</span> Praktikan sanggup menyelesaikan persoalan matematika terkait relasi sudut di berbagai kuadran melalui kuis evaluasi terintegrasi.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- TAB CONTENT: MATERI (Definisi Naik ke Tengah & Kuadran 2 Kolom - Request 1, 2) -->
+                <div id="tab-content-materi" class="hidden h-full overflow-y-auto custom-scrollbar pr-1 space-y-2.5 animate-scale-up">
+                    <div class="grid grid-cols-2 gap-3 h-full">
+                        
+                        <!-- Definisi Perbandingan (Naik ke Tengah - Request 1) -->
+                        <div class="bg-slate-955/45 backdrop-blur-sm p-4 rounded-xl border border-white/10 shadow-lg flex flex-col justify-center bg-slate-905/45 h-full">
+                            <div class="text-center mb-3">
+                                <h4 class="font-bold text-cyan-300 text-xs uppercase tracking-wider">Definisi Perbandingan</h4>
+                                <p class="text-[12px] text-slate-200 leading-relaxed mt-1">
+                                    Misalkan sebuah titik P(x, y) terletak pada lingkaran satuan berjejari r = 1 dengan sudut &theta; terhadap sumbu-X positif:
+                                </p>
+                            </div>
+                            <!-- Raised vertically to center -->
+                            <div class="grid grid-cols-3 gap-2 text-center items-center justify-center my-auto">
+                                <div class="bg-emerald-950/30 p-2.5 rounded-lg border border-emerald-500/20 flex flex-col items-center justify-center">
+                                    <span class="block text-[9px] text-emerald-400 font-bold uppercase tracking-wider mb-1.5 w-full">Sinus (sin)</span>
+                                    <span class="inline-flex items-center justify-center text-[12px] font-bold text-emerald-300 w-full text-center">
+                                        <span class="fraction"><span class="num">y</span><span class="den">r</span></span>
+                                    </span>
+                                </div>
+                                <div class="bg-blue-955/20 p-2.5 rounded-lg border border-blue-500/30 flex flex-col items-center justify-center">
+                                    <span class="block text-[9px] text-blue-400 font-bold uppercase tracking-wider mb-1.5 w-full">Kosinus (cos)</span>
+                                    <span class="inline-flex items-center justify-center text-[12px] font-bold text-blue-300 w-full text-center">
+                                        <span class="fraction"><span class="num">x</span><span class="den">r</span></span>
+                                    </span>
+                                </div>
+                                <div class="bg-orange-955/20 p-2.5 rounded-lg border border-orange-500/30 flex flex-col items-center justify-center">
+                                    <span class="block text-[9px] text-orange-400 font-bold uppercase tracking-wider mb-1.5 w-full">Tangen (tan)</span>
+                                    <span class="inline-flex items-center justify-center text-[12px] font-bold text-orange-300 w-full text-center">
+                                        <span class="fraction"><span class="num">y</span><span class="den">x</span></span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Karakteristik Kuadran (Menjadi 2 Kolom agar Huruf Lebih Besar - Request 2) -->
+                        <div class="bg-slate-955/45 backdrop-blur-sm p-4 rounded-xl border border-white/10 shadow-lg flex flex-col justify-between bg-slate-905/45 h-full">
+                            <div>
+                                <h4 class="font-bold text-cyan-300 mb-1.5 text-xs uppercase tracking-wider">Karakteristik Kuadran</h4>
+                                <p class="text-[12px] text-slate-200 leading-relaxed mb-2 font-semibold">
+                                    Tanda nilai perbandingan trigonometri positif (+) atau negatif (-) pada bidang Kartesius berdasarkan kuadran:
+                                </p>
+                            </div>
+                            <!-- Diubah dari 4 kolom ke 2 kolom (Request 2) -->
+                            <div class="grid grid-cols-2 gap-2 text-center text-[11px] h-full items-center">
+                                <div class="p-2 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-300 h-16 flex flex-col justify-center">
+                                    <span class="block font-bold text-emerald-400 leading-snug text-xs">Kuadran I</span>
+                                    <span class="text-[10px] text-slate-300">0° s.d 90° | Semua (+)</span>
+                                </div>
+                                <div class="p-2 rounded-lg bg-sky-500/10 border border-sky-550/20 text-sky-300 h-16 flex flex-col justify-center">
+                                    <span class="block font-bold text-sky-400 leading-snug text-xs">Kuadran II</span>
+                                    <span class="text-[10px] text-slate-300">90° s.d 180° | Sin (+)</span>
+                                </div>
+                                <div class="p-2 rounded-lg bg-purple-500/10 border border-purple-550/20 text-purple-300 h-16 flex flex-col justify-center">
+                                    <span class="block font-bold text-purple-400 leading-snug text-xs">Kuadran III</span>
+                                    <span class="text-[10px] text-slate-300">180° s.d 270° | Tan (+)</span>
+                                </div>
+                                <div class="p-2 rounded-lg bg-orange-500/10 border border-orange-550/20 text-orange-300 h-16 flex flex-col justify-center">
+                                    <span class="block font-bold text-orange-400 leading-snug text-xs">Kuadran IV</span>
+                                    <span class="text-[10px] text-slate-300">270° s.d 360° | Cos (+)</span>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- TAB CONTENT: PROSEDUR PRAKTIKUM (Diubah menjadi 2 kolom grid yang jelas dan berwarna kontras - Request 6) -->
+                <div id="tab-content-prosedur" class="hidden h-full overflow-y-auto custom-scrollbar pr-1">
+                    <div class="prosedur-grid">
+                        <div class="prosedur-card">
+                            <span class="step-num">1</span>
+                            <div class="prosedur-text">
+                                <strong class="text-emerald-300 block mb-1">Membaca Tujuan &amp; Karakteristik</strong>
+                                Masuk ke Tab 1 (Tujuan) untuk memahami indikator kompetensi dasar, lalu ke Tab 2 (Materi) untuk meninjau pembagian tanda positif/negatif pada kartesius.
+                            </div>
+                        </div>
+                        <div class="prosedur-card">
+                            <span class="step-num">2</span>
+                            <div class="prosedur-text">
+                                <strong class="text-emerald-300 block mb-1">Eksperimen Interaktif</strong>
+                                Buka Tab 4 (Simulasi Lab). Geser slider derajat sudut bebas atau klik langsung tombol sudut istimewa untuk memproyeksikan segitiga siku-siku.
+                            </div>
+                        </div>
+                        <div class="prosedur-card">
+                            <span class="step-num">3</span>
+                            <div class="prosedur-text">
+                                <strong class="text-emerald-300 block mb-1">Menganalisis Koordinat</strong>
+                                Amati perubahan nilai absis (x) dan ordinat (y) yang merubah rasio perbandingan matematika secara real-time pada panel indikator digital sebelah kanan.
+                            </div>
+                        </div>
+                        <div class="prosedur-card">
+                            <span class="step-num">4</span>
+                            <div class="prosedur-text">
+                                <strong class="text-emerald-300 block mb-1">Bermain Game Balon</strong>
+                                Buka Tab 5 (Game). Uji pemahaman letak kuadran Anda dengan menyeret balon-balon sudut istimewa ke keranjang kuadran sasaran yang sesuai.
+                            </div>
+                        </div>
+                        <div class="prosedur-card" style="grid-column: span 2;">
+                            <span class="step-num">5</span>
+                            <div class="prosedur-text">
+                                <strong class="text-emerald-300 block mb-1">Mengevaluasi &amp; Cetak Raport</strong>
+                                Selesaikan 10 butir pertanyaan evaluasi pada Tab 6. Di akhir kuis, Anda dapat melihat raport penilaian Anda dan mengeklik tombol "Cetak Laporan" untuk arsip praktikum.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB CONTENT: LAB MAYA (Label r,x,y diperkecil & tombol sudut diperbesar - Request 3, 7) -->
+                <div id="tab-content-lab" class="hidden h-full grid grid-cols-12 gap-3 overflow-hidden animate-scale-up">
+                    
+                    <!-- LEFT COLUMN: GRAPHICAL CANVAS & SPECIAL ANGLES -->
+                    <div class="col-span-6 bg-slate-955/45 backdrop-blur-sm rounded-xl border border-white/10 shadow-lg flex flex-col overflow-hidden h-full">
+                        <div class="bg-blue-955/30 text-slate-100 border-b border-white/10 px-3 py-1 font-bold text-[10px] uppercase flex items-center justify-between flex-shrink-0">
+                            <span class="tracking-wider flex items-center gap-1 text-blue-300 font-bold"><span class="icon text-xs">&#9898;</span> Visualisasi Lingkaran Satuan</span>
+                            <span id="canvas-angle-lbl" class="bg-blue-900/60 px-2 py-0.5 rounded text-[8px] font-extrabold text-slate-200">135° (Kuadran II)</span>
+                        </div>
+                        
+                        <div class="flex-1 flex flex-col p-1.5 gap-1.5 items-center justify-center overflow-hidden">
+                            <!-- Canvas Container with high contrast backdrop -->
+                            <div class="bg-slate-950/80 p-1.5 rounded-xl border border-white/15 shadow-inner flex items-center justify-center">
+                                <canvas id="trigCanvas" width="140" height="140" class="block"></canvas>
+                            </div>
+                            <!-- Slider Angle -->
+                            <div class="w-full max-w-[280px] px-1">
+                                <div class="flex justify-between items-center text-[9px] text-slate-300 font-bold mb-0.5">
+                                    <span class="text-slate-400">Sudut Bebas &theta;</span>
+                                    <span id="angle-num" class="text-blue-400 font-extrabold text-[10px]">135°</span>
+                                </div>
+                                <input type="range" id="angle-slider" min="0" max="360" value="135" class="w-full accent-blue-500 cursor-pointer h-1.5 bg-slate-800 rounded-lg" oninput="updateTrigLab(this.value)">
+                            </div>
+                            <!-- Quick Angle Select Grid (Tombol diperbesar dan diperjelas - Request 7) -->
+                            <div class="w-full max-w-[270px] border-t border-white/10 pt-1.5">
+                                <span class="block text-[8px] font-bold text-slate-455 uppercase tracking-wider mb-1 text-slate-200"><span class="icon">&#11088;</span> Pilih Sudut Istimewa:</span>
+                                <div class="grid grid-cols-9 gap-0.5 text-center" id="special-angles-grid">
+                                    <!-- Buttons generated dynamically via JS -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- RIGHT COLUMN: DIGITAL PANEL READOUT (Label r,x,y diperkecil sedikit - Request 3) -->
+                    <div class="col-span-6 bg-slate-955/45 backdrop-blur-sm rounded-xl border border-white/10 shadow-lg flex flex-col overflow-hidden h-full">
+                        <div class="bg-slate-850/40 text-slate-100 border-b border-white/10 px-3 py-1.5 font-bold text-[10px] uppercase flex-shrink-0">
+                            PANEL INDIKATOR DIGITAL
+                        </div>
+                        
+                        <div class="flex-1 p-3 flex flex-col justify-between overflow-hidden">
+                            <!-- Coordinates Row -->
+                            <div>
+                                <span class="block text-[9px] font-bold text-slate-300 uppercase tracking-wider mb-1">Koordinat Kartesius</span>
+                                <div class="grid grid-cols-3 gap-1 text-center">
+                                    <div class="bg-slate-950/70 px-1 py-0.5 rounded-lg border border-white/10 flex flex-col justify-center h-8">
+                                        <!-- Label r diperkecil (Request 3) -->
+                                        <span class="text-slate-400 font-bold uppercase tracking-wider" style="font-size: 6.5px;">r (Jejari)</span>
+                                        <span class="font-extrabold text-slate-100 text-[11px]">1.00</span>
+                                    </div>
+                                    <div class="bg-slate-950/70 px-1 py-0.5 rounded-lg border border-white/10 flex flex-col justify-center h-8 overflow-hidden">
+                                        <!-- Label x diperkecil (Request 3) -->
+                                        <span class="text-slate-400 font-bold uppercase tracking-wider" style="font-size: 6.5px;">x (Absis)</span>
+                                        <span id="coord-x" class="font-extrabold text-slate-100 text-[9px] flex items-center justify-center">-0.71</span>
+                                    </div>
+                                    <div class="bg-slate-950/70 px-1 py-0.5 rounded-lg border border-white/10 flex flex-col justify-center h-8 overflow-hidden">
+                                        <!-- Label y diperkecil (Request 3) -->
+                                        <span class="text-slate-400 font-bold uppercase tracking-wider" style="font-size: 6.5px;">y (Ordinat)</span>
+                                        <span id="coord-y" class="font-extrabold text-slate-100 text-[9px] flex items-center justify-center">0.71</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Trig Sign Values (Teks perbandingan diperbesar dan menggunakan pecahan eksak - Request 7) -->
+                            <div class="border-t border-white/10 pt-2">
+                                <span class="block text-[9px] font-bold text-slate-355 uppercase tracking-wider mb-1">Tanda &amp; Perbandingan Trigonometri</span>
+                                <div class="space-y-1">
+                                    <div class="bg-slate-950/70 px-2.5 py-1.5 rounded-lg border border-white/10 flex justify-between items-center text-[10px] h-8">
+                                        <span class="font-bold text-slate-300" style="font-size: 11px;">sin <span class="lbl-deg">135</span>° = <span class="fraction"><span class="num">y</span><span class="den">r</span></span></span>
+                                        <span id="lbl-sin" class="font-extrabold text-slate-100 text-sm flex items-center">+0.71 (Positif)</span>
+                                    </div>
+                                    <div class="bg-slate-950/70 px-2.5 py-1.5 rounded-lg border border-white/10 flex justify-between items-center text-[10px] h-8">
+                                        <span class="font-bold text-slate-300" style="font-size: 11px;">cos <span class="lbl-deg">135</span>° = <span class="fraction"><span class="num">x</span><span class="den">r</span></span></span>
+                                        <span id="lbl-cos" class="font-extrabold text-slate-100 text-sm flex items-center">-0.71 (Negatif)</span>
+                                    </div>
+                                    <div class="bg-slate-950/70 px-2.5 py-1.5 rounded-lg border border-white/10 flex justify-between items-center text-[10px] h-8">
+                                        <span class="font-bold text-slate-300" style="font-size: 11px;">tan <span class="lbl-deg">135</span>° = <span class="fraction"><span class="num">y</span><span class="den">x</span></span></span>
+                                        <span id="lbl-tan" class="font-extrabold text-slate-100 text-sm flex items-center">-1.00 (Negatif)</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- TAB CONTENT: DRAG & DROP GAME (Tombol reset game kontras tinggi & instruksi diperbesar - Request 4) -->
+                <div id="tab-content-game" class="hidden h-full grid grid-cols-12 gap-3 overflow-hidden animate-scale-up">
+                    
+                    <!-- LEFT COLUMN: DRAGGABLE ITEMS & POOL -->
+                    <div class="col-span-4 bg-slate-900/60 backdrop-blur-md rounded-xl border border-white/10 shadow-lg flex flex-col overflow-hidden h-full bg-slate-905">
+                        <div class="bg-purple-900/80 text-white px-3 py-1.5 font-bold text-[10px] uppercase tracking-wider flex justify-between items-center border-b border-white/10 flex-shrink-0">
+                            <span>Balon Sudut Istimewa</span>
+                            <span id="game-score-lbl" class="bg-purple-955 px-2 py-0.5 rounded text-[9px] text-yellow-300 font-bold">Skor Game: 0</span>
+                        </div>
+                        
+                        <div class="flex-1 p-2 flex flex-col justify-between overflow-hidden bg-slate-955/65 backdrop-blur-sm">
+                            <div class="space-y-1">
+                                <!-- Tulisan instruksi diperbesar sedikit (Request 4) -->
+                                <p class="text-[11px] text-slate-200 font-bold leading-snug">
+                                    <!-- Unicode Bola Lampu Ide (💡) -->
+                                    <span class="icon text-purple-400">&#128161;</span> Seret sudut di bawah ini atau <b>klik sudut lalu klik wadah sasaran</b> untuk menempatkan!
+                                </p>
+                                <!-- Drag Pool Container (12 Items) -->
+                                <div id="drag-items-pool" class="grid grid-cols-4 gap-1 p-1 bg-white/20 rounded-lg border border-white/10 min-h-[110px] items-center justify-center overflow-y-auto custom-scrollbar">
+                                    <!-- Populated dynamically (12 Items) -->
+                                </div>
+                            </div>
+
+                            <!-- Reset/Restart Game (Dibuat kontras tinggi - Request 4) -->
+                            <div class="border-t border-white/10 pt-1.5 flex justify-between items-center flex-shrink-0">
+                                <span id="game-status" class="text-[11px] font-bold text-slate-200">Pindahkan semua sudut!</span>
+                                <button onclick="initDragDropGame()" class="bg-purple-955 hover:bg-purple-900 text-yellow-300 font-black px-3.5 py-2 rounded-lg text-[10px] flex items-center gap-1 cursor-pointer border border-purple-400/80 shadow-md text-shadow-sm" style="background-color: #6b21a8; color: #fef08a; text-shadow: 0 1px 2px rgba(0,0,0,0.8); border: 1px solid #c084fc;">
+                                    <!-- Unicode Melingkar (🔄) -->
+                                    <span class="icon mr-1">&#128260;</span> Reset Game
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- RIGHT COLUMN: DROP TARGET QUADRANTS (SWAPPED I & II) -->
+                    <div class="col-span-8 bg-slate-900/60 backdrop-blur-md rounded-xl border border-white/10 shadow-lg flex flex-col overflow-hidden h-full">
+                        <div class="bg-slate-850/60 text-slate-100 border-b border-white/10 px-3 py-1 font-bold text-[10px] uppercase flex-shrink-0">
+                            WADAH SASARAN KUADRAN (POSISI I & II DITUKAR)
+                        </div>
+                        
+                        <!-- 2x2 Target Quadrants Grid with I and II swapped -->
+                        <div class="flex-1 p-2 grid grid-cols-2 gap-2 bg-slate-955 bg-slate-905">
+                            
+                            <!-- Kuadran II (Tukar ke kiri atas) -->
+                            <div id="zone-II" class="drop-zone border border-dashed border-sky-500/50 bg-sky-500/10 rounded-lg p-1.5 flex flex-col justify-between overflow-hidden cursor-pointer" ondragover="allowDrop(event)" ondrop="handleDrop(event, 'II')">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-[10px] font-black text-sky-400 uppercase tracking-wider">Kuadran II</span>
+                                    <span class="text-[8px] bg-sky-950/80 text-sky-300 px-1.5 py-0.5 rounded font-bold border border-sky-800/80">Sin (+)</span>
+                                </div>
+                                <div class="dropped-items-container flex flex-wrap gap-1 items-center min-h-[35px] mt-1 bg-slate-900/60 p-1 rounded-lg"></div>
+                            </div>
+
+                            <!-- Kuadran I (Tukar ke kanan atas) -->
+                            <div id="zone-I" class="drop-zone border border-dashed border-emerald-500/50 bg-emerald-500/10 rounded-lg p-1.5 flex flex-col justify-between overflow-hidden cursor-pointer" ondragover="allowDrop(event)" ondrop="handleDrop(event, 'I')">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-[10px] font-black text-emerald-400 uppercase tracking-wider">Kuadran I</span>
+                                    <span class="text-[8px] bg-emerald-950 text-emerald-300 px-1.5 py-0.5 rounded font-bold border border-emerald-800/80">Semua (+)</span>
+                                </div>
+                                <div class="dropped-items-container flex flex-wrap gap-1 items-center min-h-[35px] mt-1 bg-slate-900/60 p-1 rounded-lg"></div>
+                            </div>
+
+                            <!-- Kuadran III (Tetap di kiri bawah) -->
+                            <div id="zone-III" class="drop-zone border border-dashed border-purple-500/50 bg-purple-500/5 rounded-lg p-1.5 flex flex-col justify-between overflow-hidden cursor-pointer" ondragover="allowDrop(event)" ondrop="handleDrop(event, 'III')">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-[10px] font-black text-purple-400 uppercase tracking-wider">Kuadran III</span>
+                                    <span class="text-[8px] bg-purple-950/80 text-purple-300 px-1.5 py-0.5 rounded font-bold border border-purple-800/80">Tan (+)</span>
+                                </div>
+                                <div class="dropped-items-container flex flex-wrap gap-1 items-center min-h-[35px] mt-1 bg-slate-900/60 p-1 rounded-lg"></div>
+                            </div>
+
+                            <!-- Kuadran IV (Tetap di kanan bawah) -->
+                            <div id="zone-IV" class="drop-zone border border-dashed border-orange-500/50 bg-orange-500/5 rounded-lg p-1.5 flex flex-col justify-between overflow-hidden cursor-pointer" ondragover="allowDrop(event)" ondrop="handleDrop(event, 'IV')">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-[10px] font-black text-orange-400 uppercase tracking-wider">Kuadran IV</span>
+                                    <span class="text-[8px] bg-orange-950/80 text-orange-300 px-1.5 py-0.5 rounded font-bold border border-orange-800/80">Cos (+)</span>
+                                </div>
+                                <div class="dropped-items-container flex flex-wrap gap-1 items-center min-h-[35px] mt-1 bg-slate-900/60 p-1 rounded-lg"></div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- TAB CONTENT: KUIS INTERAKTIF & EVALUASI (Latar evaluasi berwarna Hijau Emerald - Request 8) -->
+                <div id="tab-content-kuis" class="hidden h-full flex flex-col items-center justify-center p-2 animate-scale-up">
+                    <div id="quiz-card" class="w-full max-w-xl bg-slate-900/80 rounded-2xl border border-white/10 shadow-2xl flex flex-col overflow-hidden max-h-full">
+                        <!-- Header kuis berwarna hijau emerald (Request 8) -->
+                        <div class="bg-emerald-700 text-white px-5 py-1.5 font-bold text-[11px] uppercase tracking-wider flex justify-between items-center shadow-sm flex-shrink-0">
+                            <span class="text-emerald-200 font-bold">Evaluasi Belajar Trigonometri</span>
+                            <span id="quiz-progress" class="bg-emerald-950 px-2.5 py-0.5 rounded text-[9px] font-bold text-emerald-300">Pertanyaan 1 dari 10</span>
+                        </div>
+                        
+                        <!-- Main Content Area -->
+                        <div class="p-3 flex flex-col justify-between flex-1 overflow-hidden">
+                            <div class="space-y-2">
+                                <h4 id="quiz-question" class="text-xs md:text-sm font-bold text-slate-105 leading-snug min-h-[40px] readable-text-shadow text-slate-100">
+                                    Sudut manakah yang berada di Kuadran III dan memiliki tanda Sinus dan Kosinus keduanya Negatif?
+                                </h4>
+                                <div id="quiz-options" class="space-y-1 max-h-[140px] overflow-y-auto pr-1 custom-scrollbar">
+                                    <!-- Options generated dynamically by JS -->
+                                </div>
+                            </div>
+
+                            <div class="pt-2 border-t border-white/10 mt-2 flex-shrink-0">
+                                <button onclick="handleQuizAction()" id="quiz-action-btn" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-1.5 rounded-xl text-xs transition-all shadow-md uppercase tracking-wider cursor-pointer border-0">
+                                    Kirim Jawaban
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CONTAINER EVALUASI/RESULT (Warna latar hijau emerald - Request 8) -->
+                    <div id="evaluation-view" class="hidden max-w-sm w-full bg-emerald-900/90 backdrop-blur-md p-4 rounded-2xl border border-emerald-500/30 shadow-2xl text-center">
+                        <div class="inline-flex p-2 bg-emerald-500/10 rounded-full mb-1 border border-emerald-500/20">
+                            <!-- Unicode Trophy (🏆) -->
+                            <span id="badge-icon" class="icon text-3xl">&#127942;</span>
+                        </div>
+                        <h3 class="text-base font-black text-slate-100 mb-0.5 uppercase readable-text-shadow">Hasil Evaluasi Belajar</h3>
+                        <p class="text-[9px] text-emerald-250 mb-2 font-bold text-emerald-200">Laporan kelulusan laboratorium maya trigonometri:</p>
+                        
+                        <div class="bg-slate-955 p-2.5 rounded-xl border border-white/10 mb-3 space-y-2 bg-slate-950/85 backdrop-blur-sm">
+                            <div class="border-b border-white/10 pb-1.5 text-left text-[10px] font-bold text-slate-300">
+                                <span class="block">Praktikan : <b id="eval-student-name" class="text-slate-105"></b></span>
+                                <span class="block">Kelas &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: <b id="eval-student-class" class="text-slate-105"></b></span>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2 text-center">
+                                <div>
+                                    <span class="block text-[8px] font-bold text-slate-400 uppercase tracking-widest mb-0.5">Skor Akhir</span>
+                                    <span id="final-score" class="text-lg font-extrabold text-emerald-400">0 / 100</span>
+                                </div>
+                                <div class="border-l border-white/10">
+                                    <span class="block text-[8px] font-bold text-slate-400 uppercase tracking-widest mb-0.5">Predikat</span>
+                                    <span id="final-grade" class="text-xs font-bold text-slate-250">-</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-2 justify-center">
+                            <button onclick="resetLabQuiz()" class="bg-slate-800 hover:bg-slate-705 text-slate-200 font-bold px-3 py-1.5 rounded-xl text-[10px] transition-all border border-slate-750 flex items-center gap-1 cursor-pointer hover:bg-slate-700">
+                                <!-- Unicode Refresh (🔄) -->
+                                <span class="icon">&#128260;</span> Ulangi Kuis
+                            </button>
+                            <button onclick="window.print()" class="bg-teal-600 hover:bg-teal-700 text-white font-bold px-3 py-1.5 rounded-xl text-[10px] transition-all shadow-md flex items-center gap-1 cursor-pointer border-0">
+                                <!-- Unicode Printer (🖨) -->
+                                <span class="icon">&#128424;</span> Cetak Laporan
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- 4. FOOTER DENGAN TOMBOL KELUAR (Tombol Keluar Dibuat Lebih Tinggi Sedikit - Request 5) -->
+            <div class="bg-slate-900/40 border-t border-white/10 px-5 py-2 flex justify-between items-center z-10 flex-shrink-0">
+                <div class="flex flex-col text-left">
+                    <span class="text-[9px] text-slate-350 font-bold tracking-tight text-slate-250 opacity-70">© 2026 Laboratorium Maya Trigonometri</span>
+                    <span class="text-[9px] text-slate-400 font-semibold mt-0.5 opacity-60">Lab maya dibuat dengan bantuan Gemini AI</span>
+                </div>
+                <!-- Tombol keluar ditinggikan sedikit (Request 5) -->
+                <button onclick="exitLab()" class="bg-rose-700 hover:bg-rose-600 text-white font-bold px-4 py-2 rounded-lg text-xs transition-all shadow-md flex items-center gap-1.5 cursor-pointer border-0" style="padding-top: 0.5rem; padding-bottom: 0.5rem;">
+                    <!-- Unicode Pintu Keluar (🚪) -->
+                    <span class="icon text-xs">&#128682;</span> Keluar
+                </button>
+            </div>
+        </div>
+
+        <!-- ================= CUSTOM DIALOG MODAL ================= -->
+        <div id="custom-modal" class="absolute inset-0 bg-slate-950/80 backdrop-blur-sm hidden flex-col items-center justify-center p-4 z-[100]">
+            <div class="bg-slate-900 rounded-2xl border border-white/10 shadow-2xl p-5 max-w-sm w-full text-center space-y-4 animate-scale-up">
+                <div class="inline-flex p-3 rounded-full" id="modal-icon-container">
+                    <span id="modal-icon" class="icon text-2xl"></span>
+                </div>
+                <div class="space-y-1">
+                    <h3 id="modal-title" class="text-base font-extrabold text-slate-200">Judul</h3>
+                    <p id="modal-text" class="text-xs text-slate-400 leading-relaxed text-center text-slate-300">Isi pesan informasi modal kustom.</p>
+                </div>
+                <button onclick="closeModal()" class="w-full bg-slate-800 hover:bg-slate-700 text-white font-bold py-2 rounded-xl text-xs transition-all cursor-pointer border-0">
+                    Mengerti
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ================= JAVASCRIPT SYSTEM ================= -->
+    <script>
+        let audioCtx = null;
+        const sfx = {
+            bgm: new Audio('assets/bg-music.mp3')
+        };
+        sfx.bgm.loop = true;
+        sfx.bgm.volume = 0.25;
+        let isMuted = false;
+
+        // Mendapatkan AudioContext browser untuk synthesizer instan
+        function getAudioContext() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            return audioCtx;
+        }
+
+        // Sintesis efek suara secara langsung tanpa memerlukan file eksternal (Real-time Synth)
+        function playSound(type) {
+            if (isMuted) return;
+
+            // Musik latar BGM ditarik dari folder aset lokal
+            if (type === 'bgm') {
+                try {
+                    sfx.bgm.currentTime = 0;
+                    sfx.bgm.play().catch(e => console.log("BGM blocked by autoplay policy", e));
+                } catch(err) {
+                    console.log("Could not play bg-music.mp3", err);
+                }
+                return;
+            }
+
+            // Sintesis efek suara secara real-time langsung di peramban (tanpa ditarik dari folder!)
+            try {
+                const ctx = getAudioContext();
+                if (!ctx) return;
+
+                const now = ctx.currentTime;
+
+                if (type === 'click') {
+                    let osc = ctx.createOscillator();
+                    let gain = ctx.createGain();
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(800, now);
+                    osc.frequency.exponentialRampToValueAtTime(150, now + 0.08);
+                    gain.gain.setValueAtTime(0.12, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+                    osc.start(now);
+                    osc.stop(now + 0.08);
+                } 
+                else if (type === 'slide') {
+                    let osc = ctx.createOscillator();
+                    let gain = ctx.createGain();
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(320, now);
+                    osc.frequency.exponentialRampToValueAtTime(640, now + 0.15);
+                    gain.gain.setValueAtTime(0.08, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+                    osc.start(now);
+                    osc.stop(now + 0.15);
+                } 
+                else if (type === 'correct') {
+                    let osc1 = ctx.createOscillator();
+                    let gain1 = ctx.createGain();
+                    osc1.connect(gain1); gain1.connect(ctx.destination);
+                    osc1.type = 'sine';
+                    osc1.frequency.setValueAtTime(523.25, now);
+                    gain1.gain.setValueAtTime(0.08, now);
+                    gain1.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+                    osc1.start(now);
+                    osc1.stop(now + 0.2);
+
+                    let osc2 = ctx.createOscillator();
+                    let gain2 = ctx.createGain();
+                    osc2.connect(gain2); gain2.connect(ctx.destination);
+                    osc2.type = 'sine';
+                    osc2.frequency.setValueAtTime(659.25, now + 0.06);
+                    gain2.gain.setValueAtTime(0.08, now + 0.06);
+                    gain2.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+                    osc2.start(now + 0.06);
+                    osc2.stop(now + 0.26);
+                } 
+                else if (type === 'wrong') {
+                    let osc = ctx.createOscillator();
+                    let gain = ctx.createGain();
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(150, now);
+                    osc.frequency.linearRampToValueAtTime(75, now + 0.3);
+                    gain.gain.setValueAtTime(0.08, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+                    osc.start(now);
+                    osc.stop(now + 0.3);
+                }
+            } catch(e) {
+                console.log("Synthesizer failed to initialize", e);
+            }
+        }
+
+        function toggleMute() {
+            isMuted = !isMuted;
+            const icon = document.getElementById('audio-toggle-icon');
+            if (isMuted) {
+                sfx.bgm.pause();
+                icon.innerHTML = "&#128263;"; // Volume Mute (🔇)
+            } else {
+                sfx.bgm.play().catch(e => console.log("BGM blocked", e));
+                icon.innerHTML = "&#128266;"; // Volume High (🔊)
+            }
+        }
+
+        // Modal kustom yang menggantikan alert() bawaan browser
+        function showModal(title, text, type = 'info') {
+            const modal = document.getElementById('custom-modal');
+            const mTitle = document.getElementById('modal-title');
+            const mText = document.getElementById('modal-text');
+            const mIcon = document.getElementById('modal-icon');
+            const mIconContainer = document.getElementById('modal-icon-container');
+
+            mTitle.innerText = title;
+            mText.innerHTML = text;
+
+            if (type === 'success') {
+                mIconContainer.className = "inline-flex p-3 rounded-full bg-emerald-500/10 border border-emerald-500/20";
+                mIcon.innerHTML = "&#11088;"; // Menggunakan Bintang Sukses
+                playSound('correct');
+            } else if (type === 'error') {
+                mIconContainer.className = "inline-flex p-3 rounded-full bg-rose-500/10 border border-rose-500/20";
+                mIcon.innerHTML = "&#10060;"; // Menggunakan tanda Silang Merah
+                playSound('wrong');
+            } else if (type === 'developer') {
+                mIconContainer.className = "inline-flex p-1 rounded-full hidden";
+                playSound('click');
+            } else {
+                mIconContainer.className = "inline-flex p-3 rounded-full bg-sky-500/10 border border-sky-500/20";
+                mIcon.innerHTML = "&#8505;"; // Menggunakan simbol info
+                playSound('click');
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            playSound('click');
+            const modal = document.getElementById('custom-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.getElementById('modal-icon-container').classList.remove('hidden');
+        }
+
+        // Tambahan Unit Geometri, Sub unit Trigonometri (Request 9)
+        function showInfoLab() {
+            const title = "Informasi Laboratorium Maya";
+            const content = `
+                <div class="text-left space-y-2 text-xs text-slate-200 font-bold leading-relaxed">
+                    <p style="border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 0.375rem; display: flex; justify-content: space-between;">
+                        <span>Mata Pelajaran:</span> <span style="color: #f8fafc;">Matematika (Fase E)</span>
+                    </p>
+                    <p style="border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 0.375rem; display: flex; justify-content: space-between;">
+                        <span>Unit Pembelajaran/Sub unit:</span> <span style="color: #2dd4bf;">Geometri/Perbandingan Trigonometri</span>
+                    </p>
+                    <p style="border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 0.375rem; display: flex; justify-content: space-between;">
+                        <span>Materi Pembelajaran:</span> <span style="color: #2dd4bf;">Trigonometri di berbagai kuadran</span>
+                    </p>
+                    <p style="border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 0.375rem; display: flex; justify-content: space-between;">
+                        <span>Pengembang:</span> <span class="text-cyan-400">Ari Kusriani Iman</span>
+                    </p>
+                    <p style="border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 0.375rem; display: flex; justify-content: space-between;">
+                        <span>Unit Kerja:</span> <span style="color: #f8fafc;">SMAN 1 Ngamprah</span>
+                    </p>
+                    <div style="padding-top: 0.375rem; display: flex; flex-direction: column; gap: 0.25rem;">
+                        <span style="font-weight: 800; font-size: 10px; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.1em;">Aset & Desain</span>
+                        <ul style="list-style-type: disc; padding-left: 1rem; color: #cbd5e1; display: flex; flex-direction: column; gap: 0.125rem;">
+                            <li>Gambar Latar: dibuat oleh Gemini AI</li>
+                            <li>Musik Latar: dibuat oleh Gemini AI</li>
+                            <li>Efek Suara: dibuat oleh Gemini AI (Web Audio API)</li>
+                        </ul>
+                    </div>
+                    <p style="font-size: 10px; color: #2dd4bf; font-weight: 600; font-style: italic; padding-top: 0.5rem; border-top: 1px solid rgba(255,255,255,0.1); text-align: center;">
+                        Laboratorium maya ini dikembangkan sepenuhnya dengan bantuan Gemini AI.
+                    </p>
+                </div>
+            `;
+            showModal(title, content, 'info');
+        }
+
+        // Ukuran profil pengembang disesuaikan 80px (Request 10)
+        function showDeveloperProfile() {
+            const title = "Profil Pengembang";
+            const content = `
+                <div class="text-center" style="display: flex; flex-direction: column; gap: 0.75rem;">
+                    <div style="position: relative; width: 80px; height: 80px; margin-left: auto; margin-right: auto; border-radius: 9999px; overflow: hidden; border: 2px solid #fbbf24; background-color: #1e293b;">
+                        <img src="assets/developer.png" 
+                             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'; this.onerror=null;" 
+                             style="width: 100%; height: 100%; object-fit: cover;" 
+                             alt="Ari Kusriani Iman">
+                        <div style="display: none; width: 100%; height: 100%; align-items: center; justify-content: center; font-weight: bold; color: #38bdf8;">AKI</div>
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 0.25rem;">
+                        <h4 class="font-extrabold text-sm text-slate-200">Ari Kusriani Iman</h4>
+                        <p class="text-[11px] font-bold text-amber-400">Guru Matematika SMAN 1 Ngamprah</p>
+                        <p class="text-[10px] text-slate-300 font-semibold">Guru Pengembang Laboratorium Maya Trigonometri Kuadran</p>
+                    </div>
+                    <p style="font-size: 9px; color: #cbd5e1; font-style: italic; padding-top: 0.375rem; border-top: 1px solid rgba(255,255,255,0.1); font-weight: bold; line-height: 1.5;">
+                        "Berinovasi menghadirkan visualisasi pembelajaran matematika yang bermakna, interaktif, dan futuristik."
+                    </p>
+                </div>
+            `;
+            showModal(title, content, 'developer');
+        }
+
+        function goToIdentity() {
+            playSound('slide');
+            showScreen('screen-identity');
+        }
+
+        function showScreen(screenId) {
+            document.getElementById('screen-welcome').classList.add('hidden');
+            document.getElementById('screen-identity').classList.add('hidden');
+            document.getElementById('screen-main').classList.add('hidden');
+            document.getElementById(screenId).classList.remove('hidden');
+        }
+
+        function startLab() {
+            const nameInput = document.getElementById('student-name').value.trim();
+            const classInput = document.getElementById('student-class').value.trim();
+
+            if (!nameInput || !classInput) {
+                showModal('Identitas Kosong', 'Harap lengkapi nama dan kelas Anda untuk mendaftar praktikum.', 'error');
+                return;
+            }
+
+            document.getElementById('display-name').innerText = nameInput;
+            document.getElementById('display-class').innerText = classInput;
+
+            // Memulai mesin audio synthesizer & BGM
+            getAudioContext();
+            playSound('bgm');
+
+            playSound('slide');
+            showScreen('screen-main');
+            switchTab('tujuan');
+            buildSpecialAngleButtons();
+        }
+
+        function exitLab() {
+            playSound('slide');
+            currentQuestionIdx = 0;
+            score = 0;
+            selectedOptionIdx = null;
+            isQuestionAnswered = false;
+            gameScore = 0;
+            selectedItemValue = null;
+            document.getElementById('student-name').value = '';
+            document.getElementById('student-class').value = '';
+            sfx.bgm.pause();
+            showScreen('screen-welcome');
+        }
+
+        // Data presisi nilai trigonometri pecahan eksak
+        const specialTrigValues = {
+            0:   { sin: { num: 0 }, cos: { num: 1 }, tan: { num: 0 } },
+            30:  { sin: { num: 1, den: 2 }, cos: { num: 1, den: 2, root: 3 }, tan: { num: 1, den: 3, root: 3 } },
+            45:  { sin: { num: 1, den: 2, root: 2 }, cos: { num: 1, den: 2, root: 2 }, tan: { num: 1 } },
+            60:  { sin: { num: 1, den: 2, root: 3 }, cos: { num: 1, den: 2 }, tan: { root: 3 } },
+            90:  { sin: { num: 1 }, cos: { num: 0 }, tan: { undefined: true } },
+            120: { sin: { num: 1, den: 2, root: 3 }, cos: { num: -1, den: 2 }, tan: { num: -1, root: 3 } },
+            135: { sin: { num: 1, den: 2, root: 2 }, cos: { num: -1, den: 2, root: 2 }, tan: { num: -1 } },
+            150: { sin: { num: 1, den: 2 }, cos: { num: -1, den: 2, root: 3 }, tan: { num: -1, den: 3, root: 3 } },
+            180: { sin: { num: 0 }, cos: { num: -1 }, tan: { num: 0 } },
+            210: { sin: { num: -1, den: 2 }, cos: { num: -1, den: 2, root: 3 }, tan: { num: 1, den: 3, root: 3 } },
+            225: { sin: { num: -1, den: 2, root: 2 }, cos: { num: -1, den: 2, root: 2 }, tan: { num: 1 } },
+            240: { sin: { num: -1, den: 2, root: 3 }, cos: { num: -1, den: 2 }, tan: { root: 3 } },
+            270: { sin: { num: -1 }, cos: { num: 0 }, tan: { undefined: true } },
+            300: { sin: { num: -1, den: 2, root: 3 }, cos: { num: 1, den: 2 }, tan: { num: -1, root: 3 } },
+            315: { sin: { num: -1, den: 2, root: 2 }, cos: { num: 1, den: 2, root: 2 }, tan: { num: -1 } },
+            330: { sin: { num: -1, den: 2 }, cos: { num: 1, den: 2, root: 3 }, tan: { num: -1, den: 3, root: 3 } },
+            360: { sin: { num: 0 }, cos: { num: 1 }, tan: { num: 0 } }
+        };
+
+        // Render nilai trigonometri dengan fraction vertikal eksak (Request 7)
+        function renderTrigHTML(valObj) {
+            if (!valObj) return '';
+            if (valObj.undefined) {
+                return '<span class="text-rose-500 font-extrabold text-xs">Tak Terdefinisi (&infin;)</span>';
+            }
+            
+            let html = '<span class="inline-flex items-center font-extrabold text-xs h-full">';
+            let isNegative = valObj.num < 0;
+            
+            if (isNegative) {
+                html += '<span class="mr-1 text-rose-500">-</span>';
+            } else if (valObj.num > 0 || valObj.root) {
+                html += '<span class="mr-1 text-emerald-400">+</span>';
+            }
+
+            let absNum = Math.abs(valObj.num || 0);
+            
+            if (valObj.den) {
+                html += `
+                    <span class="fraction"><span class="num">
+                `;
+                if (absNum !== 1 || !valObj.root) {
+                    html += absNum;
+                }
+                if (valObj.root) {
+                    html += `&radic;${valObj.root}`;
+                }
+                html += `</span><span class="den">${valObj.den}</span></span>`;
+            } else {
+                if (absNum !== 0 && (!valObj.root || absNum !== 1)) {
+                    html += `<span class="text-xs text-slate-100">${absNum}</span>`;
+                }
+                if (valObj.root) {
+                    html += `<span class="text-xs font-extrabold text-slate-100">&radic;${valObj.root}</span>`;
+                }
+                if (absNum === 0 && !valObj.root) {
+                    html += `<span class="text-xs text-slate-100">0</span>`;
+                }
+            }
+            
+            let signText = isNegative ? ' (Negatif)' : (valObj.num === 0 && !valObj.root ? ' (Nol)' : ' (Positif)');
+            html += `<span class="text-[9px] text-slate-350 font-bold ml-1.5">${signText}</span>`;
+            html += '</span>';
+            return html;
+        }
+
+        let activeTab = 'tujuan';
+        
+        function switchTab(tabId) {
+            playSound('slide');
+            activeTab = tabId;
+
+            const tabs = ['tujuan', 'materi', 'prosedur', 'lab', 'game', 'kuis'];
+
+            tabs.forEach(t => {
+                const btn = document.getElementById(`tab-btn-${t}`);
+                if (btn) {
+                    btn.classList.remove('active');
+                }
+                const content = document.getElementById(`tab-content-${t}`);
+                if (content) {
+                    content.classList.add('hidden');
+                }
+            });
+
+            const activeBtn = document.getElementById(`tab-btn-${tabId}`);
+            if (activeBtn) {
+                activeBtn.classList.add('active');
+            }
+            const activeContent = document.getElementById(`tab-content-${tabId}`);
+            if (activeContent) {
+                activeContent.classList.remove('hidden');
+            }
+
+            if (tabId === 'lab') {
+                updateTrigLab(document.getElementById('angle-slider').value);
+            } else if (tabId === 'kuis') {
+                loadQuizQuestion();
+            } else if (tabId === 'game') {
+                initDragDropGame();
+            }
+        }
+
+        const specialAngles = [0, 30, 45, 60, 90, 120, 135, 150, 180, 210, 225, 240, 270, 300, 315, 330, 360];
+        
+        function buildSpecialAngleButtons() {
+            const gridContainer = document.getElementById('special-angles-grid');
+            if (!gridContainer) return;
+            gridContainer.innerHTML = '';
+            
+            specialAngles.forEach(angle => {
+                const btn = document.createElement('button');
+                btn.className = "special-angle-btn";
+                btn.innerText = `${angle}°`;
+                btn.onclick = () => {
+                    playSound('click');
+                    document.getElementById('angle-slider').value = angle;
+                    updateTrigLab(angle);
+                };
+                gridContainer.appendChild(btn);
+            });
+        }
+
+        const canvas = document.getElementById('trigCanvas');
+        const ctx = canvas.getContext('2d');
+
+        function updateTrigLab(angle) {
+            const angleVal = parseInt(angle);
+            document.getElementById('angle-num').innerText = angleVal + '°';
+            document.getElementById('canvas-angle-lbl').innerText = angleVal + '° (' + getQuadrantLabel(angleVal) + ')';
+
+            const rad = angleVal * (Math.PI / 180);
+            const sin = Math.sin(rad);
+            const cos = Math.cos(rad);
+            const tan = Math.tan(rad);
+
+            const isSpecial = specialTrigValues[angleVal] !== undefined;
+
+            if (isSpecial) {
+                const specialValObj = specialTrigValues[angleVal];
+                document.getElementById('coord-x').innerHTML = renderTrigHTML(specialValObj.cos);
+                document.getElementById('coord-y').innerHTML = renderTrigHTML(specialValObj.sin);
+
+                document.getElementById('lbl-sin').innerHTML = renderTrigHTML(specialValObj.sin);
+                document.getElementById('lbl-cos').innerHTML = renderTrigHTML(specialValObj.cos);
+                document.getElementById('lbl-tan').innerHTML = renderTrigHTML(specialValObj.tan);
+            } else {
+                document.getElementById('coord-x').innerHTML = `<span class="text-xs text-slate-100">${cos.toFixed(2)}</span> <span class="text-[9px] text-slate-350 font-bold ml-1">(${cos >= 0 ? 'Positif' : 'Negatif'})</span>`;
+                document.getElementById('coord-y').innerHTML = `<span class="text-xs text-slate-100">${sin.toFixed(2)}</span> <span class="text-[9px] text-slate-355 font-bold ml-1">(${sin >= 0 ? 'Positif' : 'Negatif'})</span>`;
+
+                const sinLabel = document.getElementById('lbl-sin');
+                sinLabel.innerHTML = `<span class="text-xs text-slate-100">${sin >= 0 ? '+' : ''}${sin.toFixed(2)}</span> <span class="text-[9px] text-slate-355 font-bold ml-1">(${sin >= 0 ? 'Positif' : 'Negatif'})</span>`;
+                sinLabel.className = sin >= 0 ? 'font-extrabold text-emerald-400 flex items-center h-full shadow-sm' : 'font-extrabold text-rose-400 flex items-center h-full shadow-sm';
+
+                const cosLabel = document.getElementById('lbl-cos');
+                cosLabel.innerHTML = `<span class="text-xs text-slate-100">${cos >= 0 ? '+' : ''}${cos.toFixed(2)}</span> <span class="text-[9px] text-slate-355 font-bold ml-1">(${cos >= 0 ? 'Positif' : 'Negatif'})</span>`;
+                cosLabel.className = cos >= 0 ? 'font-extrabold text-emerald-400 flex items-center h-full shadow-sm' : 'font-extrabold text-rose-400 flex items-center h-full shadow-sm';
+
+                const tanLabel = document.getElementById('lbl-tan');
+                if (Math.abs(tan) > 50) {
+                    tanLabel.innerHTML = '<span class="text-rose-500 font-extrabold text-xs">Tak Terdefinisi (&infin;)</span>';
+                } else {
+                    tanLabel.innerHTML = `<span class="text-xs text-slate-100">${tan >= 0 ? '+' : ''}${tan.toFixed(2)}</span> <span class="text-[9px] text-slate-355 font-bold ml-1">(${tan >= 0 ? 'Positif' : 'Negatif'})</span>`;
+                    tanLabel.className = tan >= 0 ? 'font-extrabold text-emerald-400 flex items-center h-full shadow-sm' : 'font-extrabold text-rose-400 flex items-center h-full shadow-sm';
+                }
+            }
+
+            document.querySelectorAll('.lbl-deg').forEach(el => el.innerText = angleVal);
+            drawTrigCircle(rad);
+        }
+
+        function getQuadrantLabel(angle) {
+            if (angle >= 0 && angle <= 90) return 'Kuadran I';
+            if (angle > 90 && angle <= 180) return 'Kuadran II';
+            if (angle > 180 && angle <= 270) return 'Kuadran III';
+            return 'Kuadran IV';
+        }
+
+        function drawTrigCircle(rad) {
+            const cx = canvas.width / 2;
+            const cy = canvas.height / 2;
+            const radius = 55;
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Mewarnai latar belakang kuadran transparan premium
+            ctx.fillStyle = 'rgba(16, 185, 129, 0.08)';
+            ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, radius, 0, -Math.PI / 2, true); ctx.closePath(); ctx.fill();
+
+            ctx.fillStyle = 'rgba(14, 165, 233, 0.08)';
+            ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, radius, -Math.PI / 2, -Math.PI, true); ctx.closePath(); ctx.fill();
+
+            ctx.fillStyle = 'rgba(168, 85, 247, 0.08)';
+            ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, radius, -Math.PI, -3 * Math.PI / 2, true); ctx.closePath(); ctx.fill();
+
+            ctx.fillStyle = 'rgba(249, 115, 22, 0.08)';
+            ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, radius, -3 * Math.PI / 2, 0, true); ctx.closePath(); ctx.fill();
+
+            // Sumbu kartesius
+            ctx.strokeStyle = '#475569';
+            ctx.lineWidth = 1.2;
+            ctx.beginPath();
+            ctx.moveTo(8, cy); ctx.lineTo(canvas.width - 8, cy);
+            ctx.moveTo(cx, 8); ctx.lineTo(cx, canvas.height - 8);
+            ctx.stroke();
+
+            ctx.font = 'bold 8px sans-serif';
+            ctx.fillStyle = '#94a3b8';
+            ctx.fillText('x', canvas.width - 7, cy - 3);
+            ctx.fillText('y', cx + 4, 10);
+
+            // Garis keliling lingkaran
+            ctx.strokeStyle = '#64748b';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.arc(cx, cy, radius, 0, 2 * Math.PI);
+            ctx.stroke();
+
+            ctx.fillStyle = '#94a3b8';
+            ctx.font = '7px sans-serif';
+            ctx.fillText('1', cx + radius + 2, cy + 6);
+            ctx.fillText('-1', cx - radius - 10, cy + 6);
+
+            ctx.font = 'bold 8px sans-serif';
+            ctx.fillStyle = '#10b981'; ctx.fillText('I', cx + 12, cy - 18);
+            ctx.fillStyle = '#0ea5e9'; ctx.fillText('II', cx - 20, cy - 18);
+            ctx.fillStyle = '#a855f7'; ctx.fillText('III', cx - 24, cy + 18);
+            ctx.fillStyle = '#f97316'; ctx.fillText('IV', cx + 12, cy + 18);
+
+            const x = cx + radius * Math.cos(rad);
+            const y = cy - radius * Math.sin(rad);
+
+            // Sisi absis (cos) - biru
+            ctx.strokeStyle = '#3b82f6';
+            ctx.lineWidth = 2.5;
+            ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(x, cy); ctx.stroke();
+
+            // Sisi ordinat (sin) - hijau
+            ctx.strokeStyle = '#10b981';
+            ctx.lineWidth = 2.5;
+            ctx.beginPath(); ctx.moveTo(x, cy); ctx.lineTo(x, y); ctx.stroke();
+
+            // Sisi miring (r) - putih
+            ctx.strokeStyle = '#f1f5f9';
+            ctx.lineWidth = 1.5;
+            ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(x, y); ctx.stroke();
+
+            // Titik sudut P(x, y)
+            ctx.fillStyle = '#38bdf8';
+            ctx.beginPath(); ctx.arc(x, y, 4, 0, 2 * Math.PI); ctx.fill();
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = 1;
+            ctx.stroke();
+        }
+
+        let gameScore = 0;
+        let selectedItemValue = null;
+
+        // Sudut istimewa dan kuadran aslinya (12 Balon: Ditambahkan 45°, 150°, 240°, dan 300°)
+        const anglePool = [
+            { angle: "30°", q: "I" },
+            { angle: "45°", q: "I" },
+            { angle: "60°", q: "I" },
+            { angle: "120°", q: "II" },
+            { angle: "135°", q: "II" },
+            { angle: "150°", q: "II" },
+            { angle: "210°", q: "III" },
+            { angle: "225°", q: "III" },
+            { angle: "240°", q: "III" },
+            { angle: "300°", q: "IV" },
+            { angle: "315°", q: "IV" },
+            { angle: "330°", q: "IV" }
+        ];
+
+        function initDragDropGame() {
+            playSound('slide');
+            gameScore = 0;
+            selectedItemValue = null;
+            document.getElementById('game-score-lbl').innerText = `Skor Game: ${gameScore}`;
+            document.getElementById('game-status').innerText = "Pindahkan semua sudut!";
+
+            const zones = ['I', 'II', 'III', 'IV'];
+            zones.forEach(z => {
+                const zone = document.getElementById(`zone-${z}`);
+                if (zone) {
+                    zone.querySelector('.dropped-items-container').innerHTML = '';
+                    zone.classList.remove('bg-indigo-950/40', 'border-indigo-550');
+                }
+            });
+
+            const pool = document.getElementById('drag-items-pool');
+            if (!pool) return;
+            pool.innerHTML = '';
+
+            const shuffledPool = [...anglePool].sort(() => Math.random() - 0.5);
+
+            shuffledPool.forEach((item, index) => {
+                const badge = document.createElement('div');
+                badge.id = `angle-item-${index}`;
+                badge.innerText = item.angle;
+                badge.draggable = true;
+                badge.setAttribute('data-target-q', item.q);
+                badge.className = "drag-item bg-indigo-650 hover:bg-indigo-500 text-white font-extrabold text-[10px] py-1.5 px-2 rounded-lg text-center shadow-md select-none border border-indigo-500 cursor-pointer";
+                
+                badge.addEventListener('dragstart', (e) => {
+                    e.dataTransfer.setData('text/plain', badge.id);
+                });
+
+                badge.onclick = (e) => {
+                    e.stopPropagation();
+                    playSound('click');
+                    document.querySelectorAll('.drag-item').forEach(el => el.classList.remove('ring-4', 'ring-indigo-400'));
+                    
+                    selectedItemValue = badge.id;
+                    badge.classList.add('ring-4', 'ring-indigo-400');
+                };
+
+                pool.appendChild(badge);
+            });
+
+            zones.forEach(z => {
+                const zone = document.getElementById(`zone-${z}`);
+                if (zone) {
+                    zone.onclick = (e) => {
+                        e.stopPropagation();
+                        if (selectedItemValue) {
+                            attemptDropAction(selectedItemValue, z);
+                        }
+                    };
+                }
+            });
+        }
+
+        function allowDrop(e) {
+            e.preventDefault();
+            const zone = e.currentTarget;
+            zone.classList.add('drag-over');
+        }
+
+        // Drop zone handler
+        function handleDrop(e, quadrant) {
+            e.preventDefault();
+            const zone = e.currentTarget;
+            zone.classList.remove('drag-over');
+            
+            const elementId = e.dataTransfer.getData('text/plain');
+            attemptDropAction(elementId, quadrant);
+        }
+
+        function attemptDropAction(elementId, targetQuadrant) {
+            const el = document.getElementById(elementId);
+            if (!el) return;
+
+            const correctQuadrant = el.getAttribute('data-target-q');
+
+            if (correctQuadrant === targetQuadrant) {
+                // Perhitungan skor game disesuaikan dinamis untuk 12 item (100 / 12 = 8.33)
+                gameScore += 8.33333333333;
+                playSound('correct');
+                document.getElementById('game-score-lbl').innerText = `Skor Game: ${Math.round(gameScore)}`;
+                
+                const targetContainer = document.getElementById(`zone-${targetQuadrant}`).querySelector('.dropped-items-container');
+                
+                const staticBadge = document.createElement('span');
+                staticBadge.className = "bg-emerald-500 text-white font-extrabold text-[9px] px-1.5 py-0.5 rounded shadow-sm animate-bounce";
+                staticBadge.innerText = el.innerText;
+                targetContainer.appendChild(staticBadge);
+
+                el.remove();
+                selectedItemValue = null;
+
+                checkGameWinCondition();
+            } else {
+                playSound('wrong');
+                el.classList.add('animate-ping');
+                setTimeout(() => {
+                    el.classList.remove('animate-ping', 'ring-4', 'ring-indigo-400');
+                }, 400);
+                showModal('Kuadran Tidak Tepat', `Maaf, sudut ${el.innerText} bukan bagian dari Kuadran ${targetQuadrant}. Perhatikan kembali batas rentang derajatnya!`, 'error');
+            }
+        }
+
+        function checkGameWinCondition() {
+            const pool = document.getElementById('drag-items-pool');
+            if (pool && pool.children.length === 0) {
+                document.getElementById('game-status').innerHTML = `<span class="text-emerald-400 font-bold">&#9989; Sempurna! Semua sudut tepat!</span>`;
+                showModal('Eksperimen Sukses!', 'Hebat! Anda sukses mengelompokkan seluruh sudut istimewa pada kuadran yang benar!', 'success');
+            }
+        }
+
+        const questions = [
+            {
+                q: "1. Sudut manakah yang berada di Kuadran III dan memiliki tanda Sinus dan Kosinus keduanya Negatif?",
+                o: ["A. 45°", "B. 120°", "C. 135°", "D. 210°", "E. 315°"],
+                correct: 3
+            },
+            {
+                q: "2. Pada Kuadran IV, nilai perbandingan trigonometri manakah yang bernilai POSITIF?",
+                o: ["A. Sinus", "B. Kosinus", "C. Tangen", "D. Secan dan Tangen", "E. Semua fungsi"],
+                correct: 1
+            },
+            {
+                q: "3. Jika sin &theta; = 0.8 and cos &theta; = -0.6, di kuadran manakah sudut &theta; berada?",
+                o: ["A. Kuadran I", "B. Kuadran II", "C. Kuadran III", "D. Kuadran IV", "E. Tepat pada batas kuadran"],
+                correct: 1
+            },
+            {
+                q: "4. Berapakah tanda nilai perbandingan untuk tan 315°?",
+                o: ["A. Positif (+)", "B. Negatif (-)", "C. Nol", "D. Tak Terdefinisi", "E. Bernilai 1"],
+                correct: 1
+            },
+            {
+                q: "5. Manakah koordinat titik P(x, y) pada lingkaran satuan yang bersesuaian dengan sudut di Kuadran I?",
+                o: ["A. x positif, y positif", "B. x negatif, y positif", "C. x negatif, y negatif", "D. x positif, y negatif", "E. x nol, y positif"],
+                correct: 0
+            },
+            {
+                q: "6. Berapakah nilai perbandingan dari Cos 180°?",
+                o: ["A. 1", "B. 1/2", "C. 0", "D. -1/2", "E. -1"],
+                correct: 4
+            },
+            {
+                q: "7. Nilai perbandingan tan 225° adalah...",
+                o: ["A. -√3", "B. -1", "C. 0", "D. 1", "E. √3"],
+                correct: 3
+            },
+            {
+                q: "8. Sudut 300° terletak di wilayah Kuadran IV. Di kuadran ini, pernyataan yang benar adalah...",
+                o: ["A. Sin (+) & Cos (+)", "B. Sin (+) & Cos (-)", "C. Sin (-) & Cos (+)", "D. Sin (-) & Cos (-)", "E. Tan (+) & Cos (-)"],
+                correct: 2
+            },
+            {
+                q: "9. Jika sudut &theta; berada di Kuadran II, maka nilai dari Tangen &theta; selalu...",
+                o: ["A. Lebih dari 1", "B. Bernilai Positif", "C. Bernilai Negatif", "D. Bernilai Nol", "E. Tak terdefinisi"],
+                correct: 2
+            },
+            {
+                q: "10. Sudut manakah yang menjadi pembatas tepat antara Kuadran II dan Kuadran III?",
+                o: ["A. 0°", "B. 90°", "C. 180°", "D. 270°", "E. 360°"],
+                correct: 2
+            }
+        ];
+
+        let currentQuestionIdx = 0;
+        let score = 0;
+        let selectedOptionIdx = null;
+        let isQuestionAnswered = false;
+
+        // Memuat Pertanyaan Kuis
+        function loadQuizQuestion() {
+            const quizCard = document.getElementById('quiz-card');
+            const evalView = document.getElementById('evaluation-view');
+            if (quizCard) quizCard.classList.remove('hidden');
+            if (evalView) evalView.classList.add('hidden');
+
+            const progress = document.getElementById('quiz-progress');
+            const qText = document.getElementById('quiz-question');
+            const optionsBox = document.getElementById('quiz-options');
+            const actionBtn = document.getElementById('quiz-action-btn');
+
+            if (currentQuestionIdx >= questions.length) {
+                displayEvaluation();
+                return;
+            }
+
+            const currentQ = questions[currentQuestionIdx];
+            if (progress) progress.innerText = `Pertanyaan ${currentQuestionIdx + 1} dari ${questions.length}`;
+            if (qText) qText.innerHTML = currentQ.q;
+            if (optionsBox) optionsBox.innerHTML = '';
+            selectedOptionIdx = null;
+            isQuestionAnswered = false;
+
+            if (actionBtn) {
+                actionBtn.innerText = "Kirim Jawaban";
+                actionBtn.className = "w-full bg-rose-700 hover:bg-rose-600 text-white font-bold py-1.5 rounded-xl text-xs transition-all shadow-md uppercase tracking-wider cursor-pointer border-0";
+            }
+
+            currentQ.o.forEach((option, idx) => {
+                const match = option.match(/^([A-E])\.\s*(.*)$/);
+                const optLetter = match ? match[1] : String.fromCharCode(65 + idx);
+                const optText = match ? match[2] : option;
+
+                const container = document.createElement('div');
+                container.id = `option-${idx}`;
+                container.onclick = () => selectQuizOption(idx);
+                container.className = "flex items-center gap-3 p-2 bg-slate-955 bg-slate-900/90 border border-slate-800 rounded-xl cursor-pointer hover:bg-slate-800 transition-all text-slate-200 font-semibold text-xs";
+                
+                container.innerHTML = `
+                    <span class="w-5 h-5 flex flex-shrink-0 items-center justify-center bg-slate-800 text-slate-400 font-bold rounded-full text-[10px]">${optLetter}</span>
+                    <span class="text-xs leading-tight font-medium text-slate-205 text-slate-200 font-bold">${optText}</span>
+                `;
+                if (optionsBox) optionsBox.appendChild(container);
+            });
+        }
+
+        function selectQuizOption(idx) {
+            if (isQuestionAnswered) return;
+            playSound('click');
+
+            selectedOptionIdx = idx;
+            const currentQ = questions[currentQuestionIdx];
+
+            currentQ.o.forEach((_, i) => {
+                const optEl = document.getElementById(`option-${i}`);
+                if (optEl) {
+                    if (i === idx) {
+                        optEl.className = "flex items-center gap-3 p-2 bg-rose-955 bg-rose-950/50 border-2 border-rose-500 rounded-xl cursor-pointer text-rose-200 font-bold text-xs shadow-sm";
+                    } else {
+                        optEl.className = "flex items-center gap-3 p-2 bg-slate-955 bg-slate-900 border border-slate-800 rounded-xl cursor-pointer hover:bg-slate-800 transition-all text-slate-200 font-semibold text-xs";
+                    }
+                }
+            });
+        }
+
+        // Action submit kuis
+        function handleQuizAction() {
+            if (isQuestionAnswered) {
+                playSound('slide');
+                currentQuestionIdx++;
+                loadQuizQuestion();
+            } else {
+                if (selectedOptionIdx === null) {
+                    showModal('Jawaban Belum Dipilih', 'Harap pilih salah satu opsi jawaban sebelum mengirim!', 'error');
+                    return;
+                }
+
+                const currentQ = questions[currentQuestionIdx];
+                isQuestionAnswered = true;
+
+                const selectedBox = document.getElementById(`option-${selectedOptionIdx}`);
+                const correctBox = document.getElementById(`option-${currentQ.correct}`);
+
+                if (selectedOptionIdx === currentQ.correct) {
+                    score += 10;
+                    playSound('correct');
+                    if (selectedBox) {
+                        selectedBox.className = "flex items-center gap-3 p-2 bg-emerald-950/40 border-2 border-emerald-500 rounded-xl text-emerald-300 font-bold text-xs";
+                        selectedBox.querySelector('span').className = "w-5 h-5 flex flex-shrink-0 items-center justify-center bg-emerald-500 text-white font-bold rounded-full text-[10px]";
+                    }
+                } else {
+                    playSound('wrong');
+                    if (selectedBox) {
+                        selectedBox.className = "flex items-center gap-3 p-2 bg-rose-955 bg-rose-950/40 border-2 border-rose-500 rounded-xl text-rose-355 font-bold text-xs";
+                        selectedBox.querySelector('span').className = "w-5 h-5 flex flex-shrink-0 items-center justify-center bg-rose-500 text-white font-bold rounded-full text-[10px]";
+                    }
+                    if (correctBox) {
+                        correctBox.className = "flex items-center gap-3 p-2 bg-emerald-950/40 border-2 border-emerald-500 rounded-xl text-emerald-300 font-bold text-xs";
+                        correctBox.querySelector('span').className = "w-5 h-5 flex flex-shrink-0 items-center justify-center bg-emerald-500 text-white font-bold rounded-full text-[10px]";
+                    }
+                }
+
+                const actionBtn = document.getElementById('quiz-action-btn');
+                if (actionBtn) {
+                    actionBtn.innerText = "Lanjut Pertanyaan";
+                    actionBtn.className = "w-full bg-slate-800 hover:bg-slate-700 text-white font-bold py-1.5 rounded-lg text-xs transition-all shadow-md uppercase tracking-wider cursor-pointer border-0";
+                }
+            }
+        }
+
+        function displayEvaluation() {
+            const quizCard = document.getElementById('quiz-card');
+            const evalView = document.getElementById('evaluation-view');
+            if (quizCard) quizCard.classList.add('hidden');
+            if (evalView) evalView.classList.remove('hidden');
+
+            const scoreDisplay = document.getElementById('final-score');
+            const gradeDisplay = document.getElementById('final-grade');
+            const icon = document.getElementById('badge-icon');
+
+            const nameValue = document.getElementById('student-name').value;
+            const classValue = document.getElementById('student-class').value;
+
+            document.getElementById('eval-student-name').innerText = nameValue;
+            document.getElementById('eval-student-class').innerText = classValue;
+
+            if (scoreDisplay) scoreDisplay.innerText = `${score} / 100`;
+
+            if (score >= 80) {
+                if (gradeDisplay) {
+                    gradeDisplay.innerText = "SANGAT BAIK";
+                    gradeDisplay.className = "text-xs font-bold text-emerald-400";
+                }
+                if (icon) icon.innerHTML = "&#127942;"; // Trophy (🏆)
+                playSound('correct');
+            } else if (score >= 60) {
+                if (gradeDisplay) {
+                    gradeDisplay.innerText = "CUKUP BAIK";
+                    gradeDisplay.className = "text-xs font-bold text-sky-400";
+                }
+                if (icon) icon.innerHTML = "&#127859;"; // Medal (🏅)
+                playSound('correct');
+            } else {
+                if (gradeDisplay) {
+                    gradeDisplay.innerText = "PERLU BELAJAR LAGI";
+                    gradeDisplay.className = "text-xs font-bold text-rose-500";
+                }
+                if (icon) icon.innerHTML = "&#10071;"; // Exclamation (❗)
+                playSound('wrong');
+            }
+        }
+
+        function resetLabQuiz() {
+            currentQuestionIdx = 0;
+            score = 0;
+            selectedOptionIdx = null;
+            isQuestionAnswered = false;
+            loadQuizQuestion();
+        }
+
+        window.onload = function () {
+            // Memastikan event listener canvas diinisialisasi
+            updateTrigLab(135);
+        };
+    </script>
+</body>
+</html>
